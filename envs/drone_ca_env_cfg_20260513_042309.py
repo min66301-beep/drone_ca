@@ -1,0 +1,58 @@
+"""
+DroneCaEnvCfg — environment configuration for T1000 collision-avoidance task.
+Uses Isaac Lab ManagerBasedRLEnv pattern.
+
+Action  : (4,) [VX, VY, Yaw, Thrust] normalized [-1, 1]
+Obs     : (444,) — see observations.py for layout
+Reward  : goal / collision / altitude / CTE / forward / heading
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass, field
+
+
+# ── Path definition ─────────────────────────────────────────────────────────
+# [PARAM] straight-line path endpoints (Isaac Sim world coordinates, m)
+PATH_START = [0.0,   0.0,  5.0]
+PATH_GOAL  = [489.0, 0.0,  5.0]
+
+# [PARAM] altitude band for altitude-hold reward / termination
+ALT_TARGET = 5.0
+ALT_MIN    = 1.0
+ALT_MAX    = 20.0
+
+# [PARAM] episode length
+EPISODE_LENGTH_S = 60.0
+
+# [PARAM] action → velocity scaling
+VX_MAX    = 5.0   # m/s
+VY_MAX    = 3.0   # m/s
+YAW_MAX   = 0.5   # rad/s
+THRUST_MAX = 1.0  # normalized (0 = hover, 1 = max up)
+
+# ── Observation space ────────────────────────────────────────────────────────
+OBS_DIM = 444   # 432 LiDAR + 12 state
+
+# ── Action space ─────────────────────────────────────────────────────────────
+ACT_DIM = 4
+
+# ── Sensor: Livox Mid-360 ────────────────────────────────────────────────────
+# All values confirmed from CAD analysis (2026-05-06)
+LIDAR_TRANSLATE_Z = 0.1713   # m above drone origin (40.3 + 131 mm)
+LIDAR_PITCH_DEG   = -7.0     # degrees (downward tilt)
+LIDAR_MAX_RANGE   = 40.0     # m (indoor)
+LIDAR_MIN_RANGE   = 0.5      # m
+LIDAR_H_FOV       = 360.0
+LIDAR_V_FOV_LOW   = -7.0
+LIDAR_V_FOV_HIGH  = 52.0
+LIDAR_H_BINS      = 72
+LIDAR_V_LAYERS    = 6
+
+# ── Physics sim ──────────────────────────────────────────────────────────────
+SIM_DT          = 0.01    # s (100 Hz physics)
+CONTROL_DT      = 0.05    # s (20 Hz control — 5 physics steps per control step)
+DECIMATION      = int(CONTROL_DT / SIM_DT)  # = 5
+
+# ── Scene ────────────────────────────────────────────────────────────────────
+NUM_ENVS        = 4096    # [PARAM] parallel environments (RTX 3090 target)
+ENV_SPACING     = 600.0   # m — spacing between parallel envs

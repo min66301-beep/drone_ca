@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 체크포인트 / 학습 로그 (용량 큼 — 별도 백업)
+logs/
+*.pt
+*.onnx
+
+# Isaac Lab 캐시
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
