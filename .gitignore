@@ -3,9 +3,11 @@ __pycache__/
 *.pyo
 *.pyd
 
-# 체크포인트 / 학습 로그 (용량 큼 — 별도 백업)
-logs/
-*.pt
+# 학습 로그 (TFevents — 용량 큼)
+logs/*.tfevents.*
+logs/**/*.tfevents.*
+
+# ONNX
 *.onnx
 
 # Isaac Lab 캐시
