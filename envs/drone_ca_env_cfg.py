@@ -58,7 +58,7 @@ CONTROL_DT      = 0.05    # s (20 Hz control — 5 physics steps per control ste
 DECIMATION      = int(CONTROL_DT / SIM_DT)  # = 5
 
 # ── Scene ────────────────────────────────────────────────────────────────────
-NUM_ENVS        = 32768    # [PARAM] parallel environments (RTX 3090 target)
+NUM_ENVS        = 8192     # [PARAM] 최적 병렬 환경 수
 ENV_SPACING     = 100.0   # m — spacing between parallel envs (matches 90m path + margins)
 
 # ── Fixed obstacle positions (env-local frame, XY base; Z set to 5.0 at reset) ─
@@ -71,7 +71,14 @@ OBSTACLE_POSITIONS = [
 ]
 
 # ── Reward weights ────────────────────────────────────────────────────────────
-R_CTE   = -0.5    # cross-track error penalty
-R_FWD   = +0.3    # forward progress
-R_GOAL  = +10.0   # goal bonus
-R_CRASH = -10.0   # collision / OOB
+R_CTE           = -0.5    # cross-track error penalty
+R_FWD           = +0.3    # forward progress
+R_GOAL          = +50.0   # [PARAM] goal bonus (was 10.0 → x5)
+R_CRASH         = -10.0   # collision / OOB
+R_HEADING       = -0.1    # [PARAM] heading alignment penalty
+R_ALT_VIOLATION = -5.0    # [PARAM] altitude violation penalty
+
+# ── Safety / Geometry ────────────────────────────────────────────────────────
+SAFETY_RADIUS = 0.7    # [PARAM] LiDAR proximity crash threshold (m)
+GOAL_RADIUS   = 2.0    # [PARAM] goal detection radius (m)
+OOB_LATERAL   = 15.0   # [PARAM] lateral out-of-bounds limit (m)

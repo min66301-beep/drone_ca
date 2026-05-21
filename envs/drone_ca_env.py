@@ -111,7 +111,7 @@ def _lidar_cfg() -> MultiMeshRayCasterCfg:
     # Livox Mid-360 approximation: 72 H × 6 V = 432 rays, full 360°, -7° to +52°
     return MultiMeshRayCasterCfg(
         prim_path="/World/envs/env_.*/Drone",
-        update_period=0.0,
+        update_period=0.1,  # [PARAM] 10Hz (control 20Hz → LiDAR 10Hz)
         history_length=0,
         debug_vis=False,
         mesh_prim_paths=[
@@ -192,7 +192,12 @@ class DroneCaEnv(DirectRLEnv):
         self._v_bounds = torch.tensor(V_BOUNDARIES, dtype=torch.float32, device=self.device)
 
         # ── Pre-allocated write buffers ───────────────────────────────────────
-        self._wrench_b = torch.zeros(self.num_envs, 6, device=self.device)
+        self._wrench_b  = torch.zeros(self.num_envs, 6, device=self.device)
+        # Initialized to 1.0 (all-clear) until first observation is computed
+        self._lidar_obs = torch.ones(self.num_envs, _LIDAR_BINS, device=self.device)
+        # [PARAM] lidar_update_interval = 2  → LiDAR 10Hz (control 20Hz / 2)
+        self._lidar_skip_counter = 0
+        self._lidar_update_interval = 2
 
     # ── Scene setup ───────────────────────────────────────────────────────────
 
@@ -322,8 +327,13 @@ class DroneCaEnv(DirectRLEnv):
         env_orig  = self.scene.env_origins
         pos_loc   = pos_w - env_orig
 
-        # ── 432-dim LiDAR voxel grid ─────────────────────────────────────────
-        lidar_obs = self._compute_lidar_voxel()  # (N, 432)
+        # ── 432-dim LiDAR voxel grid (10Hz — updated every 2 control steps) ────
+        self._lidar_skip_counter += 1
+        if self._lidar_skip_counter >= self._lidar_update_interval:
+            self._lidar_skip_counter = 0
+            lidar_obs = self._compute_lidar_voxel()
+            self._lidar_obs = lidar_obs
+        lidar_obs = self._lidar_obs
 
         # ── 3-dim position (env-local, normalized by path length) ─────────────
         pos_norm = (pos_loc / self._path_len).clamp(-1.0, 1.0)
@@ -390,15 +400,14 @@ class DroneCaEnv(DirectRLEnv):
         _, _, yaw = math_utils.euler_xyz_from_quat(quat_w)
         path_yaw = torch.atan2(self._path_dir_xy[:, 1], self._path_dir_xy[:, 0])
         heading_err = _wrap_to_pi(path_yaw - math_utils.wrap_to_pi(yaw))
-        r_heading = -0.1 * (heading_err / math.pi).abs()
+        r_heading = C.R_HEADING * (heading_err / math.pi).abs()
 
         goal_w    = self._p_goal.unsqueeze(0) + env_orig
         goal_dist = torch.norm(goal_w - pos_w, dim=-1)
-        r_goal    = C.R_GOAL * (goal_dist < 2.0).float()
+        r_goal    = C.R_GOAL * (goal_dist < C.GOAL_RADIUS).float()
 
-        # Altitude violation penalty — roadmap R_ALTITUDE_VIOLATION=-5.0
         alt_bad = ((pos_w[:, 2] < C.ALT_MIN) | (pos_w[:, 2] > C.ALT_MAX)).float()
-        r_alt   = -5.0 * alt_bad
+        r_alt   = C.R_ALT_VIOLATION * alt_bad
 
         r_crash = C.R_CRASH * self._is_crashed(pos_w, pos_loc).float()
 
@@ -412,7 +421,7 @@ class DroneCaEnv(DirectRLEnv):
         pos_loc  = pos_w - env_orig
 
         goal_w       = self._p_goal.unsqueeze(0) + env_orig
-        goal_reached = torch.norm(goal_w - pos_w, dim=-1) < 2.0
+        goal_reached = torch.norm(goal_w - pos_w, dim=-1) < C.GOAL_RADIUS
         crashed      = self._is_crashed(pos_w, pos_loc)
         terminated   = goal_reached | crashed
 
@@ -427,9 +436,30 @@ class DroneCaEnv(DirectRLEnv):
         pos_loc  = pos_w - env_orig
         goal_w   = self._p_goal.unsqueeze(0) + env_orig
         _, progress = self._path_obs(pos_loc)
+
+        goal_dist_all = torch.norm(goal_w - pos_w, dim=-1)
+        crashed_mask  = self._is_crashed(pos_w, pos_loc)
+        success_mask  = (goal_dist_all < C.GOAL_RADIUS).float()
+        timeout_mask  = (
+            self.episode_length_buf >= self.max_episode_length - 1
+        ).float()
+
+        # LiDAR min distance (normalized 0~1)
+        lidar_flat = self._lidar_obs
+        valid_mask = lidar_flat < 0.99
+        min_lidar  = torch.where(
+            valid_mask,
+            lidar_flat,
+            torch.full_like(lidar_flat, float("inf"))
+        ).min(dim=-1).values
+
         extras = {
-            "goal_dist_mean": torch.norm(goal_w - pos_w, dim=-1).mean().item(),
-            "progress_mean":  progress.mean().item(),
+            "goal_dist_mean":        goal_dist_all.mean().item(),
+            "progress_mean":         progress.mean().item(),
+            "custom/success_rate":   success_mask.mean().item(),
+            "custom/crash_rate":     crashed_mask.float().mean().item(),
+            "custom/timeout_rate":   timeout_mask.mean().item(),
+            "custom/min_lidar_dist": min_lidar.mean().item(),
         }
         return extras
 
@@ -536,9 +566,21 @@ class DroneCaEnv(DirectRLEnv):
     def _is_crashed(self, pos_w: torch.Tensor, pos_loc: torch.Tensor) -> torch.Tensor:
         ground_hit  = pos_w[:, 2] < 0.2
         ceiling_hit = pos_w[:, 2] > C.ALT_MAX
-        oob_behind  = pos_loc[:, 0] < -50.0          # well behind path start
-        oob_lateral = pos_loc[:, 1].abs() > 100.0    # far off-path
-        return ground_hit | ceiling_hit | oob_behind | oob_lateral
+        oob_behind  = pos_loc[:, 0] < -50.0
+        oob_lateral = pos_loc[:, 1].abs() > C.OOB_LATERAL
+
+        # LiDAR proximity: normalized threshold (values are 0~1)
+        threshold  = C.SAFETY_RADIUS / C.LIDAR_MAX_RANGE
+        lidar_flat = self._lidar_obs
+        valid_mask = lidar_flat < 0.99
+        min_dist   = torch.where(
+            valid_mask,
+            lidar_flat,
+            torch.full_like(lidar_flat, float("inf"))
+        ).min(dim=-1).values
+        too_close  = min_dist < threshold
+
+        return ground_hit | ceiling_hit | oob_behind | oob_lateral | too_close
 
 
 def _wrap_to_pi(angle: torch.Tensor) -> torch.Tensor:

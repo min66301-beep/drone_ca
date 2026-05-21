@@ -98,9 +98,9 @@ env = wrap_env(DroneCaEnv(cfg=env_cfg))
 
 # ── PPO configuration ─────────────────────────────────────────────────────────
 # [PARAM] hyperparameters — adjust based on training results
-# rollouts=16: steps per env per update; buffer = 16 × num_envs (small for vectorized envs)
+# rollouts=160: steps per env per update; buffer = 160 × 8192 = 1,310,720 experiences
 ppo_cfg = PPO_CFG(
-    rollouts=16,              # [PARAM] steps per env per update
+    rollouts=160,             # [PARAM] 40m / 5m/s / 0.05s = 160 steps (was 32)
     learning_epochs=8,        # [PARAM] gradient epochs per rollout
     mini_batches=8,           # [PARAM] minibatches per epoch
     discount_factor=0.99,
@@ -122,7 +122,7 @@ models = {
     "policy": Policy(env.observation_space, env.action_space, device),
     "value":  Value(env.observation_space, env.action_space, device),
 }
-memory = RandomMemory(memory_size=16, num_envs=env.num_envs, device=device)
+memory = RandomMemory(memory_size=160, num_envs=env.num_envs, device=device)  # must equal rollouts
 agent = PPO(models=models, memory=memory, cfg=ppo_cfg,
             observation_space=env.observation_space,
             action_space=env.action_space,
