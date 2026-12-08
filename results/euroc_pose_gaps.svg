@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="740" height="330" preserveAspectRatio="xMinYMin meet" viewBox="0 0 740 330" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="740" height="330"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-330)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="740" height="330" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,98%,98%); fill-rule: evenodd;"/>
+			<text x="23" y="299" style="font-family: Helvetica-Bold; font-size: 20px;fill: rgb(9%,16%,22%); stroke:none;" transform="translate(0,598) scale(1,-1)">Position error across simulated gaps in drone logs</text>
+			<text x="24" y="277" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,554) scale(1,-1)">95th percentile midpoint error (cm)  |  EuRoC Machine Hall reference trajectories</text>
+			<g transform="">
+				<path d="M 64,64 L 715,64 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,93.5 L 715,93.5 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,123 L 715,123 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,152.5 L 715,152.5 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,182 L 715,182 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,211.5 L 715,211.5 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 64,241 L 715,241 Z" style="stroke: rgb(86%,89%,91%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<rect x="91.125" y="64.0" width="45.208333333333314" height="1.0973999999999933" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(13%,41%,47%); fill-rule: evenodd;"/>
+					<rect x="308.125" y="64.0" width="45.208333333333314" height="25.039600000000007" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(13%,41%,47%); fill-rule: evenodd;"/>
+					<rect x="525.125" y="64.0" width="45.20833333333337" height="79.34910000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(13%,41%,47%); fill-rule: evenodd;"/>
+					<rect x="149.89583333333331" y="64.0" width="45.208333333333314" height="1.8349000000000046" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(81%,41%,24%); fill-rule: evenodd;"/>
+					<rect x="366.8958333333333" y="64.0" width="45.208333333333314" height="42.834" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(81%,41%,24%); fill-rule: evenodd;"/>
+					<rect x="583.8958333333334" y="64.0" width="45.20833333333337" height="152.07840000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(81%,41%,24%); fill-rule: evenodd;"/>
+					<rect x="208.66666666666666" y="64.0" width="45.20833333333334" height="1.1976999999999975" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(36%,32%,63%); fill-rule: evenodd;"/>
+					<rect x="425.66666666666663" y="64.0" width="45.208333333333314" height="29.747799999999998" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(36%,32%,63%); fill-rule: evenodd;"/>
+					<rect x="642.6666666666666" y="64.0" width="45.20833333333337" height="105.7575" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(36%,32%,63%); fill-rule: evenodd;"/>
+					<g transform=""/>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 64,64 L 715,64 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 64,64 L 64,59 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 281,64 L 281,59 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 498,64 L 498,59 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 715,64 L 715,59 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,172.5,59)">
+							<text x="-25.3605" y="-11.0" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-22) scale(1,-1)">100 ms gap</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,389.5,59)">
+							<text x="-25.3605" y="-11.0" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-22) scale(1,-1)">500 ms gap</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,606.5,59)">
+							<text x="-29.4855" y="-11.0" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-22) scale(1,-1)">1,000 ms gap</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 64,64 L 64,241 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 64,64 L 59,64 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,93.5 L 59,93.5 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,123 L 59,123 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,152.5 L 59,152.5 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,182 L 59,182 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,211.5 L 59,211.5 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 64,241 L 59,241 Z" style="stroke: rgb(53%,60%,64%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,59,64)">
+							<text x="-5.5" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,93.5)">
+							<text x="-5.5" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,123)">
+							<text x="-11.0" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">10</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,152.5)">
+							<text x="-11.0" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">15</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,182)">
+							<text x="-11.0" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">20</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,211.5)">
+							<text x="-11.0" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">25</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,59,241)">
+							<text x="-11.0" y="-4.4" style="font-family: Times-Roman; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,-8) scale(1,-1)">30</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<rect x="142" y="18" width="11" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,41%,47%); fill-rule: evenodd;"/>
+			<text x="159" y="18" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,36) scale(1,-1)">MH_01_easy</text>
+			<rect x="307" y="18" width="11" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,41%,24%); fill-rule: evenodd;"/>
+			<text x="324" y="18" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,36) scale(1,-1)">MH_03_medium</text>
+			<rect x="472" y="18" width="11" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(36%,32%,63%); fill-rule: evenodd;"/>
+			<text x="489" y="18" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,37%,43%); stroke:none;" transform="translate(0,36) scale(1,-1)">MH_05_difficult</text>
+		</g>
+	</g>
+</svg>
